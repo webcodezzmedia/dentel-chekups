@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Checkups - Professional Care</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        header {
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #00d4ff, #00b4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #b0b8d4;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem 1rem;
+            flex-wrap: wrap;
+            animation: slideUp 1s ease-out;
+        }
+
+        nav button {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover {
+            background: #00d4ff;
+            color: #0a0e27;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        nav button.active {
+            background: #00d4ff;
+            color: #0a0e27;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: scaleIn 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 212, 255, 0.1);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-card:hover {
+            border-color: #00d4ff;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .service-card:nth-child(1) .icon { animation-delay: 0s; }
+        .service-card:nth-child(2) .icon { animation-delay: 0.2s; }
+        .service-card:nth-child(3) .icon { animation-delay: 0.4s; }
+        .service-card:nth-child(4) .icon { animation-delay: 0.6s; }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .service-card p {
+            color: #b0b8d4;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card .btn {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #00d4ff, #00b4ff);
+            border: none;
+            border-radius: 50px;
+            color: #0a0e27;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            color: #b0b8d4;
+            margin-top: 0.5rem;
+        }
+
+        /* Process Section */
+        .process-section {
+            margin: 4rem 0;
+            animation: fadeIn 1.8s ease-out;
+        }
+
+        .process-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d4ff;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.1s; }
+        .step:nth-child(2) { animation-delay: 0.3s; }
+        .step:nth-child(3) { animation-delay: 0.5s; }
+        .step:nth-child(4) { animation-delay: 0.7s; }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff, #00b4ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0a0e27;
+            margin: 0 auto 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .step-number:nth-child(n) { animation-delay: 0s; }
+
+        .step-title {
+            font-size: 1.1rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-desc {
+            color: #b0b8d4;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin: 4rem 0;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .testimonials-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00d4ff;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            animation: scaleIn 0.7s ease-out;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.3s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .testimonial-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .testimonial-text {
+            color: #b0b8d4;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 180, 255, 0.05));
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            margin: 4rem 0;
+            animation: slideUp 2s ease-out;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .cta-text {
+            color: #b0b8d4;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #00d4ff, #00b4ff);
+            border: none;
+            border-radius: 50px;
+            color: #0a0e27;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: #b0b8d4;
+            animation: slideUp 2.2s ease-out;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(0, 212, 255, 0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            nav button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .cta-section {
+                padding: 2rem 1rem;
+            }
+
+            .cta-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🦷 Dental Checkups</h1>
+        <p class="subtitle">Your Smile, Our Priority</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <button class="nav-btn active" onclick="scrollToSection('services')">Services</button>
+        <button class="nav-btn" onclick="scrollToSection('process')">Process</button>
+        <button class="nav-btn" onclick="scrollToSection('testimonials')">Testimonials</button>
+        <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Services Section -->
+        <section id="services" class="services-grid">
+            <div class="service-card">
+                <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <path d="M 40 35 Q 50 25 60 35" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="35" cy="50" r="4" fill="#00d4ff"/>
+                    <circle cx="65" cy="50" r="4" fill="#00d4ff"/>
+                    <path d="M 35 60 Q 50 70 65 60" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h3>Regular Checkups</h3>
+                <p>Professional dental examinations twice a year to maintain optimal oral health</p>
+                <button class="btn">Learn More</button>
+            </div>
+
+            <div class="service-card">
+                <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <rect x="30" y="40" width="40" height="30" rx="5" fill="none" stroke="#00d4ff" stroke-width="2"/>
+                    <line x1="30" y1="50" x2="70" y2="50" stroke="#00d4ff" stroke-width="2"/>
+                    <circle cx="40" cy="55" r="3" fill="#00d4ff"/>
+                    <circle cx="60" cy="55" r="3" fill="#00d4ff"/>
+                </svg>
+                <h3>Cleaning & Scaling</h3>
+                <p>Deep cleaning treatments to remove plaque and tartar buildup safely</p>
+                <button class="btn">Learn More</button>
+            </div>
+
+            <div class="service-card">
+                <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <rect x="35" y="30" width="30" height="35" rx="3" fill="none" stroke="#00d4ff" stroke-width="2"/>
+                    <path d="M 35 40 L 65 40" stroke="#00d4ff" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="6" fill="#00d4ff"/>
+                    <path d="M 45 45 L 50 55 L 55 45" fill="#00d4ff"/>
+                </svg>
+                <h3>X-Ray Imaging</h3>
+                <p>Advanced digital X-rays for accurate diagnosis of dental problems</p>
+                <button class="btn">Learn More</button>
+            </div>
+
+            <div class="service-card">
+                <svg class="icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="rgba(0,212,255,0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <path d="M 30 50 Q 50 35 70 50" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 30 60 Q 50 75 70 60" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="4" fill="#00d4ff"/>
+                </svg>
+                <h3>Teeth Whitening</h3>
+                <p>Professional whitening treatments for a brighter, more confident smile</p>
+                <button class="btn">Learn More</button>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Happy Patients</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">99%</div>
+                <div class="stat-label">Satisfaction Rate</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Emergency Support</div>
+            </div>
+        </div>
+
+        <!-- Process Section -->
+        <section id="process" class="process-section">
+            <h2 class="process-title">Our Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Consultation</div>
+                    <div class="step-desc">Initial assessment and discussion of your dental needs</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Examination</div>
+                    <div class="step-desc">Thorough oral examination with advanced diagnostics</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Treatment Plan</div>
+                    <div class="step-desc">Personalized treatment plan tailored to your needs</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Follow-up</div>
+                    <div class="step-desc">Regular monitoring and maintenance of your oral health</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials">
+            <h2 class="testimonials-title">What Our Patients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Exceptional care and a welcoming environment. Dr. Smith made me feel comfortable throughout the entire process."</p>
+                    <p class="testimonial-author">- Sarah Johnson</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The best dental experience I've had. Professional staff and state-of-the-art equipment. Highly recommended!"</p>
+                    <p class="testimonial-author">- Mike Anderson</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Transformed my smile completely. The results exceeded my expectations. Thank you for your dedication!"</p>
+                    <p class="testimonial-author">- Emily Rodriguez</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="cta-section">
+            <h2 class="cta-title">Ready for Your Smile Transformation?</h2>
+            <p class="cta-text">Schedule your appointment today and experience world-class dental care</p>
+            <button class="cta-btn" onclick="bookAppointment()">Book Appointment Now</button>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Dental Checkups Clinic. All rights reserved. | Professional Care for Your Smile</p>
+    </footer>
+
+    <script>
+        // Navigation scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                // Update active button
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                event.target.classList.add('active');
+            }
+        }
+
+        // Book appointment function
+        function bookAppointment() {
+            alert('Appointment booking system:\n\nPlease call: +1-800-DENTAL-1\nOr email: appointments@dentalcheckups.com\n\nWe look forward to seeing you!');
+        }
+
+        // Smooth number animation
+        function animateCounters() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const text = stat.textContent;
+                const number = parseInt(text);
+                let current = 0;
+                const increment = number / 50;
+
+                const timer = setInterval(() => {
+                    if (current < number) {
+                        current += increment;
+                        stat.textContent = Math.floor(current) + text.slice(-1);
+                    } else {
+                        stat.textContent = text;
+                        clearInterval(timer);
+                    }
+                }, 30);
+            });
+        }
+
+        // Trigger animations on scroll
+        window.addEventListener('scroll', () => {
+            const statsSection = document.querySelector('.stats-section');
+            const rect = statsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && !statsSection.classList.contains('animated')) {
+                statsSection.classList.add('animated');
+                animateCounters();
+            }
+        });
+
+        // Initial animations
+        animateCounters();
+
+        // Add click animation to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.5)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Update active navigation button on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['services', 'process', 'testimonials', 'contact'];
+            sections.forEach(sectionId => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                        const navBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => 
+                            btn.textContent.toLowerCase().includes(sectionId.split('-')[0])
+                        );
+                        if (navBtn) navBtn.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Add ripple animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
